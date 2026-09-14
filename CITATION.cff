@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+title: >-
+  JetMax Platform Bring-Up: code, calibration procedures and recovered vendor
+  interface for a Hiwonder JetMax Pro mobile manipulator
+message: >-
+  If you use this software, please cite both the software and the
+  accompanying paper.
+type: software
+authors:
+  - given-names: Aera
+    name-particle: K.
+    family-names: LeBoulluec
+    affiliation: >-
+      Department of Industrial, Manufacturing and Systems Engineering,
+      University of Texas at Arlington
+    email: aeral@uta.edu
+  - given-names: Prithvi Vinod
+    family-names: Nair
+    affiliation: >-
+      Department of Industrial, Manufacturing and Systems Engineering,
+      University of Texas at Arlington
+    email: pxn0168@mavs.uta.edu
+  - given-names: Peter
+    family-names: LeBoulluec
+    email: peterlebo4@gmail.com
+abstract: >-
+  Code, calibration procedures and recovered vendor interface documentation for
+  converting a Hiwonder JetMax Pro, a three-axis arm with a suction end
+  effector on a mecanum chassis running ROS Melodic on an NVIDIA Jetson Nano,
+  into a programmable research platform. Two subsystems are characterised
+  independently: closed-loop visual line following with encoder-measured turns,
+  and iterative visual servoing for suction grasping. Includes the measured
+  results for open-loop against closed-loop navigation, grasp reliability over
+  42 trials, and cycle time against refinement count, together with the
+  failure modes encountered and the approaches that did not work.
+keywords:
+  - autonomous navigation
+  - educational robotics
+  - mecanum wheels
+  - mobile manipulation
+  - Robot Operating System
+  - system identification
+  - visual servoing
+license: MIT
+version: 1.0.0
+date-released: "2026-09-14"

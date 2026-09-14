@@ -1,0 +1,26 @@
+# Work on the same machine that is not part of this release
+integration/
+order.py
+flow.py
+fetch.py
+fetch_log*.csv
+
+# Manuscript build: the paper is under journal review and must not be public.
+gen_paper*.js
+export_paper.ps1
+package.json
+package-lock.json
+node_modules/
+*.docx
+*.pdf
+*.bak
+figures/ieee/
+figures/make_plots_ieee.py
+
+# Local
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+figures/fig3_task.jpg
+figures/fig2_endeffector.jpg
