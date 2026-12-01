@@ -1,13 +1,13 @@
 # JetMax Platform Bring-Up
 
 Code, calibration procedures, and the recovered vendor interface for turning a
-Hiwonder JetMax Pro — a three-axis arm with a suction end effector on a mecanum
-chassis, running ROS Melodic on an NVIDIA Jetson Nano — from a demonstration
+Hiwonder JetMax Pro, a three-axis arm with a suction end effector on a mecanum
+chassis, running ROS Melodic on an NVIDIA Jetson Nano, from a demonstration
 device into a programmable research platform.
 
 This is the code release accompanying the paper _From Educational Kit to
-Research Platform: Bring-Up, Failure Modes, and Closed-Loop Control of a
-Low-Cost Mobile Manipulator_. It exists because almost none of what follows was
+Teaching and Research Platform: Bring-Up, Failure Modes, and Closed-Loop
+Control of a Low-Cost Mobile Manipulator_. It exists because almost none of what follows was
 documented anywhere: the vendor ships the robot with a browser app and a set of
 demos, and using it as a platform means recovering an undocumented Python
 package, discovering which sensors are actually fitted, and finding out which
@@ -24,8 +24,8 @@ grasping.
 | Lateral drift over 5 m           | 1,740 mm, open loop        | **bounded band**, closed loop, 10 consecutive laps |
 | 15 m corridor                    | hit the wall twice         | completed                                          |
 | Suction grasp                    | 50–60%, single shot        | **40 of 40 attempted**, iterative refinement       |
-| Grasp trials overall             | —                          | 40 of 42; the two misses were detection, not grasp |
-| 95% lower bound on grasp success | —                          | **93%**                                            |
+| Grasp trials overall             | n/a                        | 40 of 42; the two misses were detection, not grasp |
+| 95% lower bound on grasp success | n/a                        | **93%**                                            |
 | 180° turn                        | timed, drifts with battery | encoder-measured, coast repeatable to 0.2°         |
 
 Two relationships fell out of the data:
@@ -57,7 +57,7 @@ distance.
 | End effector | Suction nozzle with onboard vacuum pump; no force or pressure feedback    |
 | Chassis      | Four mecanum wheels, encoder motor controller read directly over I²C      |
 | Compute      | NVIDIA Jetson Nano, Ubuntu 18.04, ROS Melodic, Python 3.6.9, OpenCV 4.5.3 |
-| Camera       | Fixed-focus USB camera mounted **on the arm** — it moves with the nozzle  |
+| Camera       | Fixed-focus USB camera mounted **on the arm**; it moves with the nozzle  |
 | Not fitted   | No IMU. No ultrasonic sensor (`get_distance()` returns a constant 5000)   |
 
 The camera riding on the arm is the single most consequential design fact
@@ -68,7 +68,7 @@ robot cannot look where it is going while it is looking at what it is holding.
 
 ```
 docs/
-  SDK_REFERENCE.md      the recovered vendor interface — start here
+  SDK_REFERENCE.md      the recovered vendor interface; start here
   SETUP.md              day one: connect, verify camera and arm, read encoders
   TROUBLESHOOTING.md    symptom → actual cause → fix, everything we hit
 calibration/
@@ -106,7 +106,7 @@ Every script that moves the robot has a mode that does not. Use it first. Most
 of the time lost on this project went to control problems that were perception
 problems.
 
-`docs/SETUP.md` walks through the environment traps — which Python, why the
+`docs/SETUP.md` walks through the environment traps: which Python, why the
 camera device is unavailable, the buffer size without which the image
 subscription silently delivers nothing.
 

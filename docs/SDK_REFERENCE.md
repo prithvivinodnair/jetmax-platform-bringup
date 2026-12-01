@@ -1,4 +1,4 @@
-# Hiwonder JetMax Pro — Recovered Python API
+# Hiwonder JetMax Pro: Recovered Python API
 
 The JetMax ships with a `hiwonder` Python package that its own demos import, but no
 documentation for using it independently. This file is what we recovered by
@@ -24,7 +24,7 @@ for m in pkgutil.iter_modules(hiwonder.__path__):
     print(m.name)
 ```
 
-**But grep the vendor's own demos first — it's the more productive method.** The
+**But grep the vendor's own demos first; it's the more productive method.** The
 demonstration scripts are on the filesystem in plain Python, and they show you the
 calls _in working context_ rather than just their names:
 
@@ -62,7 +62,7 @@ jetmax.go_home(seconds)
 ```
 
 `set_position` **raises an exception when the target is outside the workspace**, so
-wrap it. This is the single most useful behaviour in the SDK — it lets you probe the
+wrap it. This is the single most useful behaviour in the SDK: it lets you probe the
 reachable envelope safely rather than discovering it by collision:
 
 ```python
@@ -84,7 +84,7 @@ will act on a frame captured mid-motion.
 
 `jetmax.position` reports the **commanded** pose. On our robot it matched the actual
 pose exactly on every move we logged, which is how we ruled out mechanical binding
-as the cause of a servoing failure — but it is a command echo, not an encoder read.
+as the cause of a servoing failure, but it is a command echo, not an encoder read.
 
 ### Individual servos
 
@@ -96,7 +96,7 @@ serial_servo.set_position(servo_id, pos, duration)
 Servo IDs: **1 = base, 2 = shoulder, 3 = elbow.** Positions are raw servo units
 (roughly 0–1000, home near 500), not degrees.
 
-### The wrist — easy to miss entirely
+### The wrist is easy to miss entirely
 
 The arm is sold as three-axis, but there is a fourth movable joint. The wrist is a
 **PWM servo, not a bus servo**, addressed through a different call and unreachable
@@ -145,7 +145,7 @@ chassis.set_velocity(0, 0, 0)                          # stop
 
 Convenient, but the mixing from `(speed, direction, angular_rate)` to individual
 wheels is opaque. We could not get closed-loop straight-line control to work through
-it — corrections saturated and made drift worse — and moved to per-motor control.
+it: corrections saturated and made drift worse, so we moved to per-motor control.
 
 > **`reset_motors()` raises `ValueError: Invalid motor id` and leaves the wheels
 > turning.** Never rely on it to stop the robot. Use `set_velocity(0, 0, 0)`, or set
@@ -159,7 +159,7 @@ mc.set_speed(speed, motor_id=N)     # N in 1..4
 ```
 
 Motor IDs on our robot: **1 = front right, 2 = back right, 3 = front left, 4 = back
-left.** Verify yours — the mapping is not marked on the chassis. Drive one motor at a
+left.** Verify yours: the mapping is not marked on the chassis. Drive one motor at a
 time and watch which wheel turns.
 
 Each motor needs a sign to make "forward" mean forward. Ours:
@@ -183,7 +183,7 @@ def drive(right_cmd, left_cmd):
 
 ---
 
-## Wheel encoders — not exposed by the library
+## Wheel encoders are not exposed by the library
 
 `EncoderMotorController` is **write-only**. It will set speeds and will not tell you
 what the wheels did. The encoders exist; you read them off the I²C bus directly:
@@ -219,12 +219,12 @@ def rotation(base):           # in-place spin, differential of the two sides
 This distinction cost us weeks, so it is worth stating plainly.
 
 **Rotation: reliable.** In-place turns repeated to within 1°, and the post-cut coast
-was 390 then 396 counts across separate runs — a fifth of a degree of variation.
+was 390 then 396 counts across separate runs, a fifth of a degree of variation.
 Encoder-measured turns work.
 
 **Translation: not reliable.** Mecanum rollers let the chassis slide sideways while
 the wheels turn exactly as commanded. That slip is **structurally invisible** to
-wheel encoders — there is no measurement that could reveal it. We closed a control
+wheel encoders, because there is no measurement that could reveal it. We closed a control
 loop on encoder difference, drove the difference to a stable plateau, and the robot
 still finished 30 cm off line. No amount of tuning fixes this, because the sensor
 cannot observe the error.
@@ -244,7 +244,7 @@ rospy.Subscriber("/usb_cam/image_raw", Image, callback,
 ```
 
 **`buff_size=2**24` is mandatory.** The default is 64 kB, frames are multiple
-megabytes, and the subscription simply never delivers — it times out silently and
+megabytes, and the subscription simply never delivers; it times out silently and
 looks exactly like a disconnected camera. We spent a day diagnosing hardware that was
 working the whole time.
 
@@ -261,7 +261,7 @@ def _cb(m):
 - It is a **USB** camera, not CSI.
 - It is mounted **on the arm** and moves with the end effector.
 - Fixed focus, sharp around the 250 mm working plane. Objects at ~120 mm are visibly
-  blurred — enough to make fiducial markers undecodable while colour detection is
+  blurred, enough to make fiducial markers undecodable while colour detection is
   unaffected.
 - **Noticeable barrel distortion.** A single linear pixel-to-millimetre mapping holds
   near the image centre and breaks down at the periphery. Servoing from the frame
